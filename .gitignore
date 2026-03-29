@@ -1,0 +1,8 @@
+evaluation/results/
+.vscode/
+.venv/
+.vernv/
+__pycache__/
+**/__pycache__/
+*.exe
+*.dll

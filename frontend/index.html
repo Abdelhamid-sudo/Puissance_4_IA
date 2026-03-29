@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connectrix</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero panel">
+      <div>
+        <h1>Connectrix</h1>
+      </div>
+      <button id="newGameBtn" class="primary">Start New Game</button>
+    </header>
+
+    <section class="layout">
+      <section class="panel config-panel">
+        <h2>Game Setup</h2>
+        <div class="grid">
+          <label>Rows <input id="rows" type="number" min="7" max="25" value="7" /></label>
+          <label>Columns <input id="cols" type="number" min="7" max="25" value="7" /></label>
+          <label>Connect Length <input id="connect" type="number" min="3" max="7" value="4" /></label>
+          <label>AI Type
+            <select id="aiType">
+              <option value="2" selected>Alpha-Beta</option>
+              <option value="1">Minimax</option>
+            </select>
+          </label>
+          <label>AI Depth <input id="aiDepth" type="number" min="1" max="10" value="4" /></label>
+        </div>
+
+        <h3>Special Rules</h3>
+        <div class="rule-stack">
+          <section class="rule-card">
+            <label class="rule-enable"><input id="bombsEnabled" type="checkbox" />Bombs</label>
+            <div class="rule-fields">
+              <label>Bombs/player <input id="bombsPerPlayer" type="number" min="1" max="3" value="2" /></label>
+              <label>Bomb radius <input id="bombRadius" type="number" min="1" max="5" value="1" /></label>
+            </div>
+          </section>
+
+          <section class="rule-card">
+            <label class="rule-enable"><input id="neutralEnabled" type="checkbox" />Neutral Cells</label>
+            <div class="rule-fields">
+              <label>Neutral density % <input id="neutralDensity" type="number" min="5" max="30" value="10" /></label>
+            </div>
+          </section>
+
+          <section class="rule-card">
+            <label class="rule-enable"><input id="extractEnabled" type="checkbox" />Extract</label>
+            <div class="rule-fields">
+              <label>Extract/player <input id="extractPerPlayer" type="number" min="1" max="5" value="2" /></label>
+            </div>
+          </section>
+
+          <section class="rule-card">
+            <label class="rule-enable"><input id="anvilEnabled" type="checkbox" />Anvil</label>
+            <div class="rule-fields">
+              <label>Anvils/player <input id="anvilPerPlayer" type="number" min="1" max="3" value="1" /></label>
+            </div>
+          </section>
+
+          <section class="rule-card">
+            <label class="rule-enable"><input id="rotateEnabled" type="checkbox" />Rotate</label>
+            <div class="rule-fields">
+              <label>Rotates/player <input id="rotatePerPlayer" type="number" min="1" max="3" value="1" /></label>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="panel play-panel">
+        <div class="play-head">
+          <h2>Play</h2>
+          <span id="turnChip" class="chip">No game</span>
+        </div>
+
+        <div class="actions" role="group" aria-label="Action selection">
+          <button type="button" class="action-btn active" data-action="drop">Drop</button>
+          <button type="button" class="action-btn" data-action="bomb">Bomb</button>
+          <button type="button" class="action-btn" data-action="extract">Extract</button>
+          <button type="button" class="action-btn" data-action="anvil">Anvil</button>
+          <button type="button" class="action-btn" data-action="rotate_left">Rotate Left</button>
+          <button type="button" class="action-btn" data-action="rotate_right">Rotate Right</button>
+        </div>
+
+        <div class="resource-duo">
+          <div class="resource-box">
+            <h3>Player Resources</h3>
+            <div class="resource-row" id="resourceRow">
+              <span class="pill">Bombs: <strong id="bombsCount">0</strong></span>
+              <span class="pill">Extracts: <strong id="extractsCount">0</strong></span>
+              <span class="pill">Anvils: <strong id="anvilsCount">0</strong></span>
+              <span class="pill">Rotates: <strong id="rotatesCount">0</strong></span>
+            </div>
+          </div>
+          <div class="resource-box">
+            <h3>AI Resources</h3>
+            <div class="resource-row">
+              <span class="pill">Bombs: <strong id="aiBombsCount">0</strong></span>
+              <span class="pill">Extracts: <strong id="aiExtractsCount">0</strong></span>
+              <span class="pill">Anvils: <strong id="aiAnvilsCount">0</strong></span>
+              <span class="pill">Rotates: <strong id="aiRotatesCount">0</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <p id="status">No active game.</p>
+        <p id="aiLastMove" class="ai-last-move">AI move: -</p>
+
+        <div class="legend">
+          <span><i class="dot p1"></i>Player</span> | <span><i class="dot p2"></i>AI</span> | $ neutral
+        </div>
+
+        <div id="board" class="board"></div>
+      </section>
+    </section>
+
+    <section class="panel rules-panel">
+      <div id="rulesContent" class="rules-content">Loading rules...</div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
